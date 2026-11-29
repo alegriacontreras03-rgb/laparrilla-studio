@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.3";
+const APP_VERSION = "v12.4";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -31,7 +31,13 @@ const INITIAL_GALLERY = [
   { id: "19", cat: "Canva", desc: "Canva: Menú Mié–Jue", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1795715003/laparrilla_canva/canva_menu_mie_jue.jpg" },
   { id: "20", cat: "Canva", desc: "Canva: Menú Vie–Dom", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1795715005/laparrilla_canva/canva_menu_vie_dom.jpg" },
   { id: "21", cat: "Canva", desc: "Canva: Viernes Tacos al Carbón", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736332/laparrilla_canva/canva_viernes_tacos_carbon.jpg" },
-  { id: "22", cat: "Canva", desc: "Canva: Domingo Gringa Parrillera", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736335/laparrilla_canva/canva_domingo_gringa_parrillera.jpg" }
+  { id: "22", cat: "Canva", desc: "Canva: Domingo Gringa Parrillera", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736335/laparrilla_canva/canva_domingo_gringa_parrillera.jpg" },
+  { id: "23", cat: "Publicidad_Diaria", desc: "Diaria 27 nov (1)", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979717/laparrilla_diaria/2026-11-27_publicidad_1.jpg" },
+  { id: "24", cat: "Publicidad_Diaria", desc: "Diaria 27 nov (2)", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979719/laparrilla_diaria/2026-11-27_publicidad_2.jpg" },
+  { id: "25", cat: "Publicidad_Diaria", desc: "Diaria 28 nov (1)", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979721/laparrilla_diaria/2026-11-28_publicidad_1.jpg" },
+  { id: "26", cat: "Publicidad_Diaria", desc: "Diaria 28 nov (2)", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979723/laparrilla_diaria/2026-11-28_publicidad_2.jpg" },
+  { id: "27", cat: "Publicidad_Diaria", desc: "Diaria 29 nov (1): Tacos", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979613/laparrilla_diaria/2026-11-29_publicidad_1.jpg" },
+  { id: "28", cat: "Publicidad_Diaria", desc: "Diaria 29 nov (2): Burgers", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979615/laparrilla_diaria/2026-11-29_publicidad_2.jpg" }
 ];
 
 const SVG_ICONS = {
@@ -227,6 +233,7 @@ function getEffectiveStoryCopy(post) {
 function isGraphicOrFlyerUrl(url) {
   const u = String(url || "");
   return u.includes("/laparrilla_canva/") ||
+    u.includes("/laparrilla_diaria/") ||
     /kjgmbt8clkx9zzmkfpwq|dpogosacyxs2zrqgbv23|igeqrqqwrshgngpzfvbg|hwclncghfq1rcwexnoeq|zyguqxpumpwgycc1jjil|oaivtu53xrfmcaosswa5|r2hnfddyonxj127l8uop|ag53u4xmnirzs1zmvebu|hthkfxn3sojgfqjshyjp|tdfyo1hnfrdrffezkjhx/i.test(u);
 }
 
@@ -2668,7 +2675,7 @@ async function runHealthCheck() {
       <div style="font-size:var(--fs-xs);color:var(--muted);margin-top:2px;">${escapeHtml(detail)}</div>
     </div>`;
 
-  box.innerHTML = row("⏳", "Comprobando v12.3…", "Verificando app.js, CSP estricta, Service Worker, alertas, banderas y Google Apps Script…");
+  box.innerHTML = row("⏳", "Comprobando v12.4…", "Verificando app.js, CSP estricta, Service Worker, alertas, banderas y Google Apps Script…");
 
   let swOk = true;
   try {
@@ -2679,7 +2686,7 @@ async function runHealthCheck() {
   } catch { swOk = false; }
 
   const appHtml = swOk
-    ? row("✅", `App ${APP_VERSION} · Celular: ${syncCfg.editor || "Ale"}`, "JS externo (app.js), CSP sin unsafe-inline y caché offline v12.3.")
+    ? row("✅", `App ${APP_VERSION} · Celular: ${syncCfg.editor || "Ale"}`, "JS externo (app.js), CSP sin unsafe-inline y caché offline v12.4.")
     : row("⚠️", `App ${APP_VERSION} (revisa caché)`, "Toca 'Recarga limpia' si notas algo desactualizado.");
 
   let serverHtml = "";
