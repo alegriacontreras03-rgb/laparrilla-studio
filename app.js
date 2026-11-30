@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.4";
+const APP_VERSION = "v12.5";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -1160,10 +1160,10 @@ function renderCompactRow(post) {
         </div>
         <div class="compact-excerpt">${blocks.length ? "🔒 " + escapeHtml(blocks[0]) : escapeHtml(excerpt)}</div>
       </div>
-      ${isPublished ? "" : `
-        <button type="button" class="quick-approve-btn ${isApproved ? "is-approved" : ""}" data-action="toggle-approve" ${canApprove ? "" : "disabled"} title="${canApprove ? (isApproved ? "Regresar a borrador" : "Aprobar") : escapeHtml(blocks[0] || "Bloqueado")}">
+      ${isPublished ? "" : (isApproved ? `<span class="quick-approved-pill" title="Aprobada: se publicará automáticamente">✓ Lista</span>` : `
+        <button type="button" class="quick-approve-btn" data-action="toggle-approve" ${canApprove ? "" : "disabled"} title="${canApprove ? "Aprobar para publicar" : escapeHtml(blocks[0] || "Bloqueado")}">
           ${canApprove ? icon("check") : icon("lock")}
-        </button>`}
+        </button>`)}
     </article>`;
 }
 
@@ -1187,10 +1187,10 @@ function renderFullCard(post) {
 
   const storyKitHtml = post.formato === "STORY" ? `
     <div class="story-kit">
-      <div class="story-kit-hint">🎯 <strong>Kit Historia 9:16:</strong> copia el <code>Copy_Story</code> corto + descarga 9:16.</div>
+      <div class="story-kit-hint">🤖 <strong>Historia automática:</strong> en estado <code>APROBADO</code> se publica sola en FB + IG a su hora.</div>
       <div class="story-kit-btns">
-        <button class="btn" type="button" data-action="story-kit">${icon("copy")} Foto + Copy_Story</button>
-        <button class="btn btn-approve ${isPublished ? "is-approved" : ""}" type="button" data-action="mark-published">${isPublished ? "↩ Desmarcar" : "✅ Historia subida"}</button>
+        <button class="btn" type="button" data-action="story-kit">${icon("copy")} Descargar 9:16</button>
+        <button class="btn btn-approve ${isPublished ? "is-approved" : ""}" type="button" data-action="mark-published">${isPublished ? "↩ Desmarcar" : "✅ Ya la subí manual"}</button>
       </div>
     </div>` : "";
 
@@ -1935,6 +1935,10 @@ document.getElementById("feed").addEventListener("click", async (e) => {
   }
 
   if (action === "toggle-approve") {
+    const nextEstadoPreview = post.estado === "APROBADO" ? "BORRADOR" : "APROBADO";
+    if (nextEstadoPreview === "BORRADOR" && !confirm(`¿Regresar ID ${id} a BORRADOR? No se publicará automáticamente hasta volver a aprobarla.`)) {
+      return;
+    }
     await withLoading(actionBtn, async () => {
       const prevEstado = post.estado;
       const nextEstado = post.estado === "APROBADO" ? "BORRADOR" : "APROBADO";
@@ -2675,7 +2679,7 @@ async function runHealthCheck() {
       <div style="font-size:var(--fs-xs);color:var(--muted);margin-top:2px;">${escapeHtml(detail)}</div>
     </div>`;
 
-  box.innerHTML = row("⏳", "Comprobando v12.4…", "Verificando app.js, CSP estricta, Service Worker, alertas, banderas y Google Apps Script…");
+  box.innerHTML = row("⏳", "Comprobando v12.5…", "Verificando app.js, CSP estricta, Service Worker, alertas, banderas y Google Apps Script…");
 
   let swOk = true;
   try {
@@ -2686,7 +2690,7 @@ async function runHealthCheck() {
   } catch { swOk = false; }
 
   const appHtml = swOk
-    ? row("✅", `App ${APP_VERSION} · Celular: ${syncCfg.editor || "Ale"}`, "JS externo (app.js), CSP sin unsafe-inline y caché offline v12.4.")
+    ? row("✅", `App ${APP_VERSION} · Celular: ${syncCfg.editor || "Ale"}`, "JS externo (app.js), CSP sin unsafe-inline y caché offline v12.5.")
     : row("⚠️", `App ${APP_VERSION} (revisa caché)`, "Toca 'Recarga limpia' si notas algo desactualizado.");
 
   let serverHtml = "";
