@@ -234,6 +234,7 @@ function isGraphicOrFlyerUrl(url) {
   const u = String(url || "");
   return u.includes("/laparrilla_canva/") ||
     u.includes("/laparrilla_diaria/") ||
+    u.includes("/laparrilla_frio/") ||
     /kjgmbt8clkx9zzmkfpwq|dpogosacyxs2zrqgbv23|igeqrqqwrshgngpzfvbg|hwclncghfq1rcwexnoeq|zyguqxpumpwgycc1jjil|oaivtu53xrfmcaosswa5|r2hnfddyonxj127l8uop|ag53u4xmnirzs1zmvebu|hthkfxn3sojgfqjshyjp|tdfyo1hnfrdrffezkjhx/i.test(u);
 }
 
