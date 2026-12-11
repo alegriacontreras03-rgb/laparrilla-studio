@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.6";
+const APP_VERSION = "v12.7";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -1013,6 +1013,7 @@ function renderPulse() {
     </div>
     <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
       <h3 style="margin:0;font-size:var(--fs-md);">⚡ Accesos rápidos y pruebas</h3>
+      <button class="btn" data-action="sync-drive-now" type="button" style="border-color:rgba(34,197,94,0.6);color:#86efac;">☁️ Sincronizar Drive → Cloudinary ahora</button>
       <button class="btn" data-action="copy-approved-all" type="button">${icon("copy")} Copiar aprobadas (${approved})</button>
       <button class="btn" data-action="test-meta" type="button" style="border-color:var(--accent);color:#fdba74;">${icon("cloud")} Probar conexión Meta FB/IG</button>
       <a class="btn btn-wa" href="${escapeHtml(waTestUrl)}" target="_blank" rel="noopener">💬 Probar enlace WhatsApp</a>
@@ -1769,6 +1770,30 @@ document.getElementById("feed").addEventListener("click", async (e) => {
         showToast("💤 Activa primero 'Métricas Meta' en ON", { type: "warn" });
       } else {
         showToast("⚠️ " + ((d && d.error) || "Error sincronizando métricas Meta"), { type: "error" });
+      }
+    });
+    return;
+  }
+
+  // Pulso: Sincronizar Drive -> Cloudinary ahora
+  const syncDriveBtn = e.target.closest("[data-action='sync-drive-now']");
+  if (syncDriveBtn) {
+    if (!syncCfg.url) { showToast("Conecta Google Sheets primero", { type: "warn" }); return; }
+    await withLoading(syncDriveBtn, async () => {
+      if (syncCfg.preset) {
+        await pushToSheets({ action: "saveCloudinaryPreset", preset: syncCfg.preset });
+      }
+      const d = await pushToSheets({ action: "syncDriveToCloudinary" });
+      if (d && d.ok) {
+        if ((d.subidas || 0) > 0) await syncFromSheets(true);
+        showToast(
+          (d.subidas || 0) > 0
+            ? `☁️ ${d.subidas} imagen(es) nueva(s) subida(s) de Drive a Cloudinary`
+            : `✅ Drive al día (${d.omitidas || 0} ya en Cloudinary)`,
+          { type: "success" }
+        );
+      } else {
+        showToast("⚠️ " + ((d && d.error) || "Revisa permisos de Drive o Upload Preset"), { type: "error", duration: 6500 });
       }
     });
     return;
@@ -2766,7 +2791,10 @@ document.getElementById("saveSyncBtn").addEventListener("click", async (e) => {
     saveLocal();
     document.getElementById("syncModal").classList.remove("open");
     render();
-    if (syncCfg.url) await syncFromSheets(false);
+    if (syncCfg.url) {
+      if (syncCfg.preset) await pushToSheets({ action: "saveCloudinaryPreset", preset: syncCfg.preset });
+      await syncFromSheets(false);
+    }
   });
 });
 document.getElementById("disconnectSyncBtn").addEventListener("click", () => {
@@ -2793,7 +2821,7 @@ async function runHealthCheck() {
       <div style="font-size:var(--fs-xs);color:var(--muted);margin-top:2px;">${escapeHtml(detail)}</div>
     </div>`;
 
-  box.innerHTML = row("⏳", "Comprobando v12.5…", "Verificando app.js, CSP estricta, Service Worker, alertas, banderas y Google Apps Script…");
+  box.innerHTML = row("⏳", `Comprobando ${APP_VERSION}…`, "Verificando app.js, CSP estricta, Service Worker, Drive→Cloudinary, alertas y Google Apps Script…");
 
   let swOk = true;
   try {
@@ -2804,7 +2832,7 @@ async function runHealthCheck() {
   } catch { swOk = false; }
 
   const appHtml = swOk
-    ? row("✅", `App ${APP_VERSION} · Celular: ${syncCfg.editor || "Ale"}`, "JS externo (app.js), CSP sin unsafe-inline y caché offline v12.5.")
+    ? row("✅", `App ${APP_VERSION} · Celular: ${syncCfg.editor || "Ale"}`, `JS externo (app.js), CSP sin unsafe-inline y caché offline ${APP_VERSION}.`)
     : row("⚠️", `App ${APP_VERSION} (revisa caché)`, "Toca 'Recarga limpia' si notas algo desactualizado.");
 
   let serverHtml = "";
@@ -2824,7 +2852,7 @@ async function runHealthCheck() {
       serverHtml = row(
         "✅",
         `Servidor Google conectado (v${hc.bridgeVersion})`,
-        `PIN POST-only ${hc.pinPostOnly ? "✅" : "⚠️"} · Meta FB/IG ${hc.metaConfigured ? "✅" : "⚠️"} · Redactor IA ${hc.geminiConfigured ? "✅" : "⚠️ falta GEMINI_API_KEY"}`
+        `PIN POST-only ${hc.pinPostOnly ? "✅" : "⚠️"} · Meta FB/IG ${hc.metaConfigured ? "✅" : "⚠️"} · Drive→Cloudinary ${hc.driveSyncConfigured ? "✅" : "⚠️ falta preset"} · IA ${hc.geminiConfigured ? "✅" : "opcional"}`
       );
       const alertIcon = (hc.telegramConfigured || hc.emailAlertsEnabled) ? "✅" : "⚠️";
       alertsHtml = row(
