@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.5";
+const APP_VERSION = "v12.6";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -37,7 +37,11 @@ const INITIAL_GALLERY = [
   { id: "25", cat: "Publicidad_Diaria", desc: "Diaria 28 nov (1)", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979721/laparrilla_diaria/2026-11-28_publicidad_1.jpg" },
   { id: "26", cat: "Publicidad_Diaria", desc: "Diaria 28 nov (2)", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979723/laparrilla_diaria/2026-11-28_publicidad_2.jpg" },
   { id: "27", cat: "Publicidad_Diaria", desc: "Diaria 29 nov (1): Tacos", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979613/laparrilla_diaria/2026-11-29_publicidad_1.jpg" },
-  { id: "28", cat: "Publicidad_Diaria", desc: "Diaria 29 nov (2): Burgers", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979615/laparrilla_diaria/2026-11-29_publicidad_2.jpg" }
+  { id: "28", cat: "Publicidad_Diaria", desc: "Diaria 29 nov (2): Burgers", url: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979615/laparrilla_diaria/2026-11-29_publicidad_2.jpg" },
+  { id: "29", cat: "Promo_Frio", desc: "Frío: Cobija vs Hambre (Post)", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1796194293/laparrilla_frio/frio_01_cobija_post.jpg" },
+  { id: "30", cat: "Promo_Frio", desc: "Frío: Alerta Domicilio (Story)", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1796194295/laparrilla_frio/frio_02_alerta_story.jpg" },
+  { id: "31", cat: "Promo_Frio", desc: "Frío: Afuera 12° / Parrilla 300°", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1796194293/laparrilla_frio/frio_03_300grados_post.jpg" },
+  { id: "32", cat: "Promo_Frio", desc: "Frío: Modo Cobija ON (Story)", url: "https://res.cloudinary.com/sgn99usk/image/upload/v1796194297/laparrilla_frio/frio_04_modo_cobija_story.jpg" }
 ];
 
 const SVG_ICONS = {
@@ -292,16 +296,26 @@ const INITIAL_POSTS = [
 function buildDefaultSuggestions() {
   const nw = getNextWeekDatesMx();
   return [
-    { sid: "S1", titulo: "Miércoles · A: Boneless crujientes recién bañados", fecha: nw["Mié"], dia: "Mié", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🔥 Escucha ese crujido: hoy toca cortar la semana con unos Boneless bien bañados en salsa y papas doraditas al momento. Ven a La Parrilla de 7:30 pm a 11:30 pm en Col. La Garita, o pide directo 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20pedir%20unos%20Boneless #LaParrilla #MiercolesDeBoneless", copy_story: "🔥 Miércoles de Boneless crujientes. ¿Búfalo o Mango Habanero? Pide por WA 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736337/laparrilla_canva/canva_miercoles_boneless.jpg" },
-    { sid: "S2", titulo: "Miércoles · B: Encuesta rápida de salsas y papas", fecha: nw["Mié"], dia: "Mié", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🌶️ ¿Con qué salsa se disfrutan mejor tus boneless este miércoles: Búfalo clásico o Mango Habanero? Pide los tuyos desde las 7:30 pm 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20boneless", copy_story: "🌶️ ¿Qué salsa manda hoy en tus boneless? Vota aquí y pide desde las 7:30 pm 🔥", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549739/yasdg9jlqcwq7zrwi8j9.jpg" },
-    { sid: "S3", titulo: "Jueves · A: Burgers al carbón jugosas al momento", fecha: nw["Jue"], dia: "Jue", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🍔 Carne jugosa sellada al carbón, queso derretido y pan suavecito recién salido de la parrilla. Te esperamos de 7:30 pm a 11:30 pm en Col. La Garita. Pide por WhatsApp 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20una%20hamburguesa #JuevesDeBurgers #LaParrilla", copy_story: "🍔 Jueves de Burgers al carbón recién salidas. ¿Doble o Hawaiana? Pide hoy 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795714992/laparrilla_canva/canva_jueves_burgers_carbon.jpg" },
-    { sid: "S4", titulo: "Jueves · B: Reto Burger + Pollo Crispy con papas", fecha: nw["Jue"], dia: "Jue", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🔥 Etiqueta a quien te debe una hamburguesa al carbón o crispy de pollo con papas hoy jueves. Prendemos brasas de 7:30 pm a 11:30 pm 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20burgers", copy_story: "🔥 Huele a burger al carbón en La Garita. Etiqueta a quien te invita hoy por WA!", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549740/hthkfxn3sojgfqjshyjp.jpg" },
-    { sid: "S5", titulo: "Viernes · A: Viernes de Tacos al Carbón (menú completo)", fecha: nw["Vie"], dia: "Vie", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🌮 ¡Arranca el fin de semana con el olor inconfundible del carbón encendido! Hoy viernes tenemos MENÚ COMPLETO: tacos al carbón de arrachera, diezmillo y chorizo. Pide ya 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20tacos%20al%20carbon #ViernesDeTacos #LaParrilla", copy_story: "🌮 ¡Viernes de menú completo! Tacos al carbón desde 7:30 pm. ¿Asada o adobada? 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736332/laparrilla_canva/canva_viernes_tacos_carbon.jpg" },
-    { sid: "S6", titulo: "Viernes · B: Ya prendimos las brasas (Historia en vivo)", fecha: nw["Vie"], dia: "Vie", hora: "19:15", red: "AMBAS", formato: "STORY", copy: "🔥 ¡El carbón ya está al rojo vivo en La Parrilla! Ven por tacos, gringas, parrilladas o hamburguesas desde las 7:30 pm 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20pedir%20hoy", copy_story: "🔥 ¡Ya prendimos el carbón! Menú completo listo hoy en La Parrilla. Pide aquí 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795715001/laparrilla_canva/canva_story_marco_logo.jpg" },
-    { sid: "S7", titulo: "Sábado · A: Parrillada familiar al carbón para compartir", fecha: nw["Sáb"], dia: "Sáb", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🥩 Sábado de reunir a la familia alrededor del sabor al carbón. Nuestra Parrillada llega humeante con arrachera, diezmillo, chorizo, quesadillas y tortillas hechas a mano. Aparta por WA 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20una%20parrillada #SabadoDeParrillada #LaParrilla", copy_story: "🥩 Sábado de Parrillada para compartir con tortillas a mano. Aparta por WhatsApp 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795714999/laparrilla_canva/canva_sabado_parrillada.jpg" },
-    { sid: "S8", titulo: "Sábado · B: Noche de parrilla con amigos en La Garita", fecha: nw["Sáb"], dia: "Sáb", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🔥 ¿Sin plan para cenar hoy sábado? Menú completo al carbón de 7:30 pm a 11:30 pm. Pide aquí 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20cenar%20hoy", copy_story: "🔥 ¿Sin plan hoy sábado? Arma la mesa en La Parrilla desde las 7:30 pm. ¡Ven!", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549729/dpogosacyxs2zrqgbv23.jpg" },
-    { sid: "S9", titulo: "Domingo · A: Cierre de semana con Gringa Parrillera", fecha: nw["Dom"], dia: "Dom", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🧀 Nada cierra mejor el domingo que una Gringa Parrillera en tortilla de harina doradita, queso fundido y carne recién salida de las brasas. Pide en un toque 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20quiero%20una%20Gringa%20Parrillera #DomingoDeGringa #LaParrilla", copy_story: "🧀 Domingo de Gringa Parrillera con queso fundido al carbón. Pide la tuya hoy 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736335/laparrilla_canva/canva_domingo_gringa_parrillera.jpg" },
-    { sid: "S10", titulo: "Domingo · B: Domingo sin cocinar, pide por WhatsApp", fecha: nw["Dom"], dia: "Dom", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🙌 Hoy domingo descansa de la cocina: tacos al carbón, gringas, parrilladas y hamburguesas recién hechas de 7:30 pm a 11:30 pm 👉 https://wa.me/523330723340?text=Hola%20La%20Parrilla%2C%20pedido%20de%20domingo", copy_story: "🙌 Hoy domingo no cocines: pide tacos, gringas o burgers por WhatsApp desde 7:30", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549734/zyguqxpumpwgycc1jjil.jpg" }
+    { sid: "S1", titulo: "Miércoles · Post 1: Boneless crujientes recién bañados", fecha: nw["Mié"], dia: "Mié", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🔥 Escucha ese crujido: hoy toca cortar la semana con unos Boneless bien bañados en salsa y papas doraditas al momento. Ven a La Parrilla de 7:30 pm a 11:30 pm en Filiberto Ruvalcaba Sánchez 503, Col. La Garita, Ixtlahuacán del Río, o pide a domicilio por WhatsApp al 33 3072 3340. #LaParrilla #IxtlahuacanDelRio #MiercolesDeBoneless", copy_story: "🔥 Miércoles de Boneless crujientes + papas. ¿Búfalo o Mango Habanero? 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736337/laparrilla_canva/canva_miercoles_boneless.jpg" },
+    { sid: "S2", titulo: "Miércoles · Post 2: Frío + Modo Cobija = Burgers y Boneless a domicilio", fecha: nw["Mié"], dia: "Mié", hora: "19:00", red: "AMBAS", formato: "POST", copy: "🥶 ¿Hace frío y cero ganas de salir de la cobija? Tranquilo, nosotros te llevamos tus hamburguesas al carbón, boneless y papas bien calientitos hasta tu puerta en Ixtlahuacán del Río. Escríbenos hoy de 7:30 pm a 11:30 pm al WhatsApp 33 3072 3340 y disfruta sin salir de casa. #ServicioADomicilio #LaParrilla #IxtlahuacanDelRio", copy_story: "🥶 ¿Frío y sin ganas de salir? Te llevamos burgers y boneless a tu puerta 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1796194293/laparrilla_frio/frio_01_cobija_post.jpg" },
+    { sid: "S3", titulo: "Miércoles · Historia 1: Encuesta rápida de salsas en Boneless", fecha: nw["Mié"], dia: "Mié", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🌶️ ¿Con qué salsa se disfrutan mejor tus boneless este miércoles: Búfalo clásico, BBQ o Mango Habanero? Pide los tuyos calientitos con papas desde las 7:30 pm por WhatsApp al 33 3072 3340.", copy_story: "🌶️ ¿Búfalo o Mango Habanero? Pide tus boneless con papas desde 7:30 pm 🔥", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549739/yasdg9jlqcwq7zrwi8j9.jpg" },
+    { sid: "S4", titulo: "Miércoles · Historia 2: Alerta de frío, servicio a domicilio activo", fecha: nw["Mié"], dia: "Mié", hora: "20:00", red: "AMBAS", formato: "STORY", copy: "🛵 ¡Alerta de frío en Ixtlahuacán del Río! Activa el servicio a domicilio y recibe tus boneless o hamburguesas al carbón recién hechos en casa. WhatsApp 33 3072 3340.", copy_story: "🛵 ¡Alerta de frío! Pide burgers o boneless a domicilio por WhatsApp 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1796194295/laparrilla_frio/frio_02_alerta_story.jpg" },
+    { sid: "S5", titulo: "Jueves · Post 1: Burgers al carbón jugosas (Doble vs Hawaiana)", fecha: nw["Jue"], dia: "Jue", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🍔 Carne jugosa sellada al carbón, queso derretido y pan suavecito recién salido de la parrilla. Hoy es Jueves de Burgers en Ixtlahuacán del Río y te esperamos de 7:30 pm a 11:30 pm en Col. La Garita (Filiberto Ruvalcaba Sánchez 503). ¿Prefieres Doble, Hawaiana o Parrillera? Pide también a domicilio por WhatsApp al 33 3072 3340. #JuevesDeBurgers #LaParrilla #IxtlahuacanDelRio", copy_story: "🍔 Jueves de Burgers al carbón recién salidas. ¿Doble o Hawaiana? Pide hoy 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795714992/laparrilla_canva/canva_jueves_burgers_carbon.jpg" },
+    { sid: "S6", titulo: "Jueves · Post 2: Menú de Miércoles y Jueves al carbón", fecha: nw["Jue"], dia: "Jue", hora: "19:00", red: "AMBAS", formato: "POST", copy: "🔥 Ya casi es fin de semana y hoy jueves se consiente el antojo con nuestro menú de Hamburguesas al carbón, Pollo Crispy, Boneless y Papas a la francesa. Ven a Col. La Garita de 7:30 pm a 11:30 pm o pide envío directo a tu domicilio por WhatsApp al 33 3072 3340. #LaParrilla #HamburguesasAlCarbon #IxtlahuacanDelRio", copy_story: "🔥 Menú de Jueves: Burgers al carbón, Boneless y Papas. Pide por WhatsApp 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795715003/laparrilla_canva/canva_menu_mie_jue.jpg" },
+    { sid: "S7", titulo: "Jueves · Historia 1: Reto Burger + Pollo Crispy con papas", fecha: nw["Jue"], dia: "Jue", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🔥 Etiqueta a quien te debe una hamburguesa al carbón o una crispy de pollo con papas hoy jueves. Prendemos brasas de 7:30 pm a 11:30 pm en Col. La Garita o a domicilio al 33 3072 3340.", copy_story: "🔥 Huele a burger al carbón en La Garita. Etiqueta a quien te invita hoy 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549740/hthkfxn3sojgfqjshyjp.jpg" },
+    { sid: "S8", titulo: "Jueves · Historia 2: Modo Cobija activado (envío a domicilio)", fecha: nw["Jue"], dia: "Jue", hora: "20:00", red: "AMBAS", formato: "STORY", copy: "🛋️ Jueves con frío y en modo cobija: no te muevas del sillón, pide tus hamburguesas al carbón o boneless a domicilio por WhatsApp al 33 3072 3340.", copy_story: "🛋️ Modo cobija ON: pide tu burger al carbón a domicilio por WhatsApp 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1796194297/laparrilla_frio/frio_04_modo_cobija_story.jpg" },
+    { sid: "S9", titulo: "Viernes · Post 1: Viernes de Tacos al Carbón (menú completo)", fecha: nw["Vie"], dia: "Vie", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🌮 ¡Arranca el fin de semana con el olor inconfundible del carbón encendido! Hoy viernes tenemos MENÚ COMPLETO en La Parrilla: tacos al carbón de arrachera, diezmillo y chorizo con tortillas calientitas, nopales asados y salsas de la casa. Te esperamos de 7:30 pm a 11:30 pm en Col. La Garita, Ixtlahuacán del Río, o pide a domicilio por WhatsApp al 33 3072 3340. #ViernesDeTacos #LaParrilla #IxtlahuacanDelRio", copy_story: "🌮 ¡Viernes de menú completo! Tacos al carbón desde 7:30 pm. ¿Asada o adobada? 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736332/laparrilla_canva/canva_viernes_tacos_carbon.jpg" },
+    { sid: "S10", titulo: "Viernes · Post 2: Afuera hace frío, en nuestra parrilla 300°C", fecha: nw["Vie"], dia: "Vie", hora: "19:00", red: "AMBAS", formato: "POST", copy: "🔥 Afuera el aire está helado, pero en La Parrilla el carbón está a 300 grados preparando tus tacos de arrachera, gringas, parrilladas y hamburguesas. Ven a entrar en calor a Col. La Garita o pídelos a domicilio por WhatsApp al 33 3072 3340 de 7:30 pm a 11:30 pm. #ViernesDeParrilla #ServicioADomicilio #IxtlahuacanDelRio", copy_story: "🔥 Afuera hace frío, aquí el carbón está a 300°C. ¡Pide a domicilio hoy! 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1796194293/laparrilla_frio/frio_03_300grados_post.jpg" },
+    { sid: "S11", titulo: "Viernes · Historia 1: Ya prendimos las brasas (menú completo)", fecha: nw["Vie"], dia: "Vie", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🔥 ¡El carbón ya está al rojo vivo en La Parrilla! Ven por tacos al carbón, gringas, parrilladas o hamburguesas desde las 7:30 pm o pide a domicilio al 33 3072 3340.", copy_story: "🔥 ¡Ya prendimos el carbón! Menú completo listo hoy en La Parrilla 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795715001/laparrilla_canva/canva_story_marco_logo.jpg" },
+    { sid: "S12", titulo: "Viernes · Historia 2: Noches de Parrilla en La Garita", fecha: nw["Vie"], dia: "Vie", hora: "20:00", red: "AMBAS", formato: "STORY", copy: "🌙 Viernes de Noches de Parrilla en Ixtlahuacán del Río. Tacos de arrachera, hamburguesas y parrilladas de 7:30 pm a 11:30 pm. Pedidos al 33 3072 3340.", copy_story: "🌙 Viernes de Noches de Parrilla: ven a La Garita o pide por WhatsApp 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549737/ag53u4xmnirzs1zmvebu.jpg" },
+    { sid: "S13", titulo: "Sábado · Post 1: Parrillada familiar de 3 carnes al carbón", fecha: nw["Sáb"], dia: "Sáb", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🥩 Sábado de reunir a la familia y armar la mesa en grande alrededor del sabor al carbón. Nuestra Parrillada de 3 carnes llega humeante con arrachera, diezmillo, chorizo asado, quesadillas y tortillas hechas a mano al momento. Visítanos de 7:30 pm a 11:30 pm en Filiberto Ruvalcaba Sánchez 503, Col. La Garita, o aparta la tuya a domicilio por WhatsApp al 33 3072 3340. #SabadoDeParrillada #LaParrilla #IxtlahuacanDelRio", copy_story: "🥩 Sábado de Parrillada 3 carnes con tortillas a mano. Aparta por WhatsApp 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795714999/laparrilla_canva/canva_sabado_parrillada.jpg" },
+    { sid: "S14", titulo: "Sábado · Post 2: Menú completo de fin de semana al carbón", fecha: nw["Sáb"], dia: "Sáb", hora: "19:00", red: "AMBAS", formato: "POST", copy: "🔥 ¿Tacos de arrachera, gringa parrillera, hamburguesa al carbón o parrillada para compartir? Este sábado en La Parrilla tienes el menú completo recién salido de las brasas. Te esperamos en Col. La Garita de 7:30 pm a 11:30 pm o pide a domicilio al 33 3072 3340. #MenuCompleto #LaParrilla #IxtlahuacanDelRio", copy_story: "🔥 Sábado de menú completo al carbón en La Parrilla. Ven o pide por WA 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795715005/laparrilla_canva/canva_menu_vie_dom.jpg" },
+    { sid: "S15", titulo: "Sábado · Historia 1: Noche de parrilla con amigos en La Garita", fecha: nw["Sáb"], dia: "Sáb", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🔥 ¿Aún sin plan para cenar hoy sábado? Menú completo al carbón en La Parrilla de 7:30 pm a 11:30 pm o envío a domicilio al 33 3072 3340.", copy_story: "🔥 ¿Sin plan hoy sábado? Arma la mesa en La Parrilla desde 7:30 pm 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549729/dpogosacyxs2zrqgbv23.jpg" },
+    { sid: "S16", titulo: "Sábado · Historia 2: Tacos al carbón recién hechos a tu puerta", fecha: nw["Sáb"], dia: "Sáb", hora: "20:00", red: "AMBAS", formato: "STORY", copy: "🌮 Tacos de arrachera, diezmillo y chorizo recién salidos del carbón hoy sábado. Pide para recoger o a domicilio por WhatsApp al 33 3072 3340.", copy_story: "🌮 Tacos al carbón recién hechos hoy sábado. Pide a domicilio por WA 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549741/xmtrbteuvcivz84jgqw7.jpg" },
+    { sid: "S17", titulo: "Domingo · Post 1: Cierre de semana con Gringa Parrillera", fecha: nw["Dom"], dia: "Dom", hora: "18:00", red: "AMBAS", formato: "POST", copy: "🧀 Nada cierra mejor el domingo que una Gringa Parrillera en tortilla de harina doradita, rebosante de queso fundido y carne recién salida de las brasas. Disfruta el último día de la semana sin encender la estufa: estamos de 7:30 pm a 11:30 pm en Col. La Garita, Ixtlahuacán del Río, con servicio a domicilio por WhatsApp al 33 3072 3340. #DomingoDeGringa #LaParrilla #IxtlahuacanDelRio", copy_story: "🧀 Domingo de Gringa Parrillera con queso fundido al carbón. Pide hoy 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795736335/laparrilla_canva/canva_domingo_gringa_parrillera.jpg" },
+    { sid: "S18", titulo: "Domingo · Post 2: Domingo sin cocinar, Burgers al carbón", fecha: nw["Dom"], dia: "Dom", hora: "19:00", red: "AMBAS", formato: "POST", copy: "🍔 ¡Hoy domingo no cocines! Descansa y déjanos consentir a toda la familia con nuestras hamburguesas al carbón, boneless, tacos de arrachera y parrilladas recién hechas. Te esperamos de 7:30 pm a 11:30 pm en Col. La Garita o pídelo a domicilio por WhatsApp al 33 3072 3340. #DomingoSinCocinar #LaParrilla #IxtlahuacanDelRio", copy_story: "🍔 ¡Domingo sin cocinar! Burgers al carbón recién hechas. Pide por WA 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979615/laparrilla_diaria/2026-11-29_publicidad_2.jpg" },
+    { sid: "S19", titulo: "Domingo · Historia 1: Domingo de Tacos al Carbón", fecha: nw["Dom"], dia: "Dom", hora: "18:30", red: "AMBAS", formato: "STORY", copy: "🌮 ¡Domingo de Tacos al Carbón! Arrachera, diezmillo y chorizo con tortillas calientitas desde las 7:30 pm en La Garita o a domicilio al 33 3072 3340.", copy_story: "🌮 ¡Domingo de Tacos al Carbón! Arrachera y diezmillo desde 7:30 pm 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/f_jpg,q_auto/v1795979613/laparrilla_diaria/2026-11-29_publicidad_1.jpg" },
+    { sid: "S20", titulo: "Domingo · Historia 2: Cierre de domingo sin salir de casa", fecha: nw["Dom"], dia: "Dom", hora: "20:00", red: "AMBAS", formato: "STORY", copy: "🙌 Cierra el domingo en casa sin lavar trastes: pide gringas, tacos al carbón o hamburguesas a domicilio por WhatsApp al 33 3072 3340.", copy_story: "🙌 Hoy domingo no cocines: pide gringas, tacos o burgers a domicilio 👇", foto: "https://res.cloudinary.com/sgn99usk/image/upload/v1795549734/zyguqxpumpwgycc1jjil.jpg" }
   ];
 }
 
@@ -328,7 +342,9 @@ let currentFilter = "PENDING";    // PENDING | APROBADO | PUBLICADO | ALL | ERRO
 let selectedWeekIdx = 0;          // 0..3 (próximas 4 semanas) | -1 (todo el mes)
 let dayFilter = null;             // "YYYY-MM-DD" exacto
 let newPostWeekIdx = 1;           // Semana seleccionada en modal + Nueva
+let sugWeekIdx = 0;               // Semana destino en 💡 Ideas (0..3)
 let sugDayFilter = "Todos";
+let sugFormatFilter = "Todos";    // Todos | POST | STORY
 let compactMode = true;           // Vista compacta predeterminada (~108 px por fila)
 const expandedCards = {};         // id -> true si expandida en vista compacta
 const expandedCaptions = {};      // id -> true si expandió "...más" en IG
@@ -965,16 +981,16 @@ function renderPulse() {
       <div class="kpi-card"><small>Alcance / Interacc. / Guard.</small><strong>${totalReach} / ${totalInt} / ${postsSaved}</strong></div>
     </div>
     <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
-      <h3 style="margin:0;font-size:var(--fs-md);">🌱 Crecimiento orgánico (interruptores)</h3>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);padding:6px 10px;border-radius:10px;background:#15110e;border:1px solid var(--border);">
-        <span>📊 Métricas Meta (nocturno)</span>
-        <span class="status-badge ${insOn ? "approved" : "draft"}">${insOn ? "ON" : "OFF"}</span>
+      <h3 style="margin:0;font-size:var(--fs-md);">🌱 Crecimiento orgánico y métricas Meta</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);padding:6px 10px;border-radius:10px;background:#15110e;border:1px solid var(--border);gap:8px;">
+        <span>📊 Métricas Meta (nocturno + manual)</span>
+        <button type="button" class="quick-chip ${insOn ? "active" : ""}" data-toggle-flag="ENABLE_INSIGHTS_SYNC" style="height:32px;">${insOn ? "✅ ON" : "💤 OFF · Activar"}</button>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);padding:6px 10px;border-radius:10px;background:#15110e;border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);padding:6px 10px;border-radius:10px;background:#15110e;border:1px solid var(--border);gap:8px;">
         <span>💬 Auto-respuesta comentarios</span>
-        <span class="status-badge ${comOn ? "approved" : "draft"}">${comOn ? "ON" : "OFF"}</span>
+        <button type="button" class="quick-chip ${comOn ? "active" : ""}" data-toggle-flag="ENABLE_AUTO_COMMENTS" style="height:32px;">${comOn ? "✅ ON" : "💤 OFF · Activar"}</button>
       </div>
-      ${!insOn ? `<div style="font-size:var(--fs-xs);color:var(--muted);">💤 Métricas en espera de activación (<code>ENABLE_INSIGHTS_SYNC = true</code> en ScriptProperties).</div>` : ""}
+      <button class="btn" data-action="sync-insights-now" type="button" style="border-color:rgba(59,130,246,0.6);color:#93c5fd;">📊 Sincronizar métricas Meta ahora</button>
       <button class="btn" data-action="dry-run-comment" type="button" style="border-color:rgba(167,139,250,0.55);color:#ddd6fe;">▶️ Probar en seco (1 comentario)</button>
       <div id="dryRunResultBox" style="display:none;padding:10px;border-radius:10px;background:#120f0d;border:1px solid var(--border);font-size:var(--fs-xs);"></div>
     </div>
@@ -1269,31 +1285,66 @@ function renderFullCard(post) {
     </article>`;
 }
 
-// ===== VISTA SUGERENCIAS (COLAPSADAS POR DEFECTO + COMPARTIDA VIOLETA) =====
+// ===== VISTA SUGERENCIAS (BANCO PERPETUO: 2 POSTS + 2 HISTORIAS/DÍA MIÉ-DOM) =====
 function renderSuggestionsView(feed) {
+  const weeks = getFourWeeksMx();
+  const targetWeek = weeks[sugWeekIdx] || weeks[0];
   const sugDays = ["Todos", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+  const postsTotal = suggestions.filter(s => s.formato === "POST").length;
+  const storiesTotal = suggestions.filter(s => s.formato === "STORY").length;
+
+  const weekBar = `
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span class="label-xs" style="margin:0;">📅 Semana destino (2 Posts + 2 Historias/día)</span>
+        <button type="button" class="quick-chip" data-action="restore-sugs-inline" style="height:32px;border-color:rgba(249,115,22,0.55);color:#fdba74;">♻️ Renovar 20 (rotar fotos)</button>
+      </div>
+      <div class="month-bar">
+        ${weeks.map(w => `
+          <button type="button" class="week-chip ${sugWeekIdx === w.idx ? "active" : ""}" data-sug-week="${w.idx}">
+            <strong>S${w.weekNum}</strong> · ${escapeHtml(w.rangeLabel)}
+          </button>`).join("")}
+      </div>
+    </div>`;
+
+  const fmtBar = `
+    <div class="chip-row">
+      <button type="button" class="quick-chip ${sugFormatFilter === "Todos" ? "active" : ""}" data-sug-fmt="Todos">Todos (${suggestions.length})</button>
+      <button type="button" class="quick-chip ${sugFormatFilter === "POST" ? "active" : ""}" data-sug-fmt="POST">📝 Posts (${postsTotal})</button>
+      <button type="button" class="quick-chip ${sugFormatFilter === "STORY" ? "active" : ""}" data-sug-fmt="STORY">📱 Historias (${storiesTotal})</button>
+    </div>`;
+
   const sugBar = `
     <div class="chip-row">
       ${sugDays.map(d => `<button type="button" class="quick-chip ${sugDayFilter === d ? "active" : ""}" data-sug-day="${escapeHtml(d)}">${escapeHtml(d)}</button>`).join("")}
     </div>`;
-  const filtered = suggestions.filter(s => sugDayFilter === "Todos" || s.dia === sugDayFilter);
+
+  const headerControls = weekBar + fmtBar + sugBar;
+  const filtered = suggestions.filter(s => {
+    const matchDay = sugDayFilter === "Todos" || s.dia === sugDayFilter;
+    const matchFmt = sugFormatFilter === "Todos" || s.formato === sugFormatFilter;
+    return matchDay && matchFmt;
+  });
+
   if (!filtered.length) {
-    feed.innerHTML = sugBar + `
+    feed.innerHTML = headerControls + `
       <div class="empty-state">
         <div class="empty-state-icon">💡</div>
-        <p>No hay ideas pendientes${sugDayFilter !== "Todos" ? " para " + escapeHtml(sugDayFilter) : ""}.</p>
-        <button type="button" class="btn-primary" data-action="restore-sugs-inline">💡 Reactivar banco de ideas</button>
+        <p>No hay ideas pendientes en este filtro${sugDayFilter !== "Todos" ? " para " + escapeHtml(sugDayFilter) : ""}.</p>
+        <button type="button" class="btn-primary" data-action="restore-sugs-inline">♻️ Renovar las 20 ideas (rotar fotos)</button>
       </div>`;
     return;
   }
 
-  feed.innerHTML = sugBar + filtered.map(sug => {
+  feed.innerHTML = headerControls + filtered.map(sug => {
     const key = "S_" + sug.sid;
     const isCustom = !!expandedSugs[sug.sid];
     const mode = previewMode[key] || (sug.formato === "STORY" ? "STORY" : "IG");
     const dest = getDest(key, sug.formato, sug.red);
     const initEst = sugInitialEstado[sug.sid] || "BORRADOR";
     const storyText = sug.copy_story || buildAutoStoryCopy(sug.copy);
+    const targetFecha = (targetWeek.dates && targetWeek.dates[sug.dia]) || sug.fecha;
+    const sugWithDate = { ...sug, fecha: targetFecha };
     const thumb = escapeHtml(applyCloudinaryTransform(sug.foto, sug.formato === "STORY" ? "STORY" : "FEED") || safeCloudinaryUrl(sug.foto));
 
     const customHtml = isCustom ? `
@@ -1304,8 +1355,8 @@ function renderSuggestionsView(feed) {
           <button type="button" class="mode-btn ${mode === "FB" ? "active" : ""}" data-mode="FB">FB</button>
         </div>
       </div>
-      ${renderCopyMetaStrip(sug, mode, key)}
-      <div class="preview-stage">${renderMockup(sug, mode, key)}</div>
+      ${renderCopyMetaStrip(sugWithDate, mode, key)}
+      <div class="preview-stage">${renderMockup(sugWithDate, mode, key)}</div>
       <div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);">
         <div class="story-copy-box">
           <div class="story-copy-head">
@@ -1330,17 +1381,17 @@ function renderSuggestionsView(feed) {
           <div class="sug-compact-body">
             <div class="compact-meta">
               <span class="id-chip">${escapeHtml(sug.sid)}</span>
-              <span class="status-badge shared">COMPARTIDA</span>
+              <span class="format-chip">S${targetWeek.weekNum}</span>
               <span class="format-chip">${escapeHtml(sug.formato)}</span>
             </div>
             <div class="sug-compact-title">${escapeHtml(sug.titulo)}</div>
-            <div class="compact-sub">${escapeHtml(formatReadableDate(sug.fecha, sug.hora))}</div>
+            <div class="compact-sub">${escapeHtml(formatReadableDate(targetFecha, sug.hora))}</div>
             <div class="sug-story-preview">${escapeHtml(storyText)}</div>
           </div>
         </div>
         ${customHtml}
         <div class="sug-actions">
-          <button class="btn btn-approve" type="button" data-action="accept-sug">${icon("check")} Aceptar</button>
+          <button class="btn btn-approve" type="button" data-action="accept-sug">${icon("check")} Programar</button>
           <button class="btn" type="button" data-action="toggle-sug-custom">${isCustom ? "▲ Cerrar" : "⚙️ Personalizar"}</button>
           <button class="btn btn-decline" type="button" data-action="decline-sug" aria-label="Declinar">✕</button>
         </div>
@@ -1640,6 +1691,20 @@ document.getElementById("feed").addEventListener("click", async (e) => {
     return;
   }
 
+  const sugWeekBtn = e.target.closest("[data-sug-week]");
+  if (sugWeekBtn) {
+    sugWeekIdx = Number(sugWeekBtn.dataset.sugWeek);
+    render();
+    return;
+  }
+
+  const sugFmtBtn = e.target.closest("[data-sug-fmt]");
+  if (sugFmtBtn) {
+    sugFormatFilter = sugFmtBtn.dataset.sugFmt;
+    render();
+    return;
+  }
+
   const sugDayBtn = e.target.closest("[data-sug-day]");
   if (sugDayBtn) {
     sugDayFilter = sugDayBtn.dataset.sugDay;
@@ -1651,15 +1716,60 @@ document.getElementById("feed").addEventListener("click", async (e) => {
   if (restoreSugsBtn) {
     await withLoading(restoreSugsBtn, async () => {
       if (syncCfg.url) {
-        const r = await pushToSheets({ action: "resetSuggestions" });
+        const r = await pushToSheets({ action: "resetSuggestions", rotate: true });
         if (r && r.ok) await syncFromSheets(true);
-        else { showToast("⚠️ " + (r?.error || "Error al reactivar"), { type: "error" }); return; }
+        else { showToast("⚠️ " + (r?.error || "Error al renovar"), { type: "error" }); return; }
       } else {
         suggestions = buildDefaultSuggestions();
         saveLocal();
         render();
       }
-      showToast("💡 Banco de ideas reactivado", { type: "success" });
+      showToast("♻️ 20 ideas renovadas con fotos rotadas", { type: "success" });
+    });
+    return;
+  }
+
+  // Pulso: Encender/apagar interruptores (Métricas Meta / Auto-comentarios)
+  const toggleFlagBtn = e.target.closest("[data-toggle-flag]");
+  if (toggleFlagBtn) {
+    if (!syncCfg.url) { showToast("Conecta Google Sheets primero", { type: "warn" }); return; }
+    const flag = toggleFlagBtn.dataset.toggleFlag;
+    const currentOn = flag === "ENABLE_INSIGHTS_SYNC" ? !!featureFlags.insightsSyncEnabled : !!featureFlags.autoCommentsEnabled;
+    const nextOn = !currentOn;
+    await withLoading(toggleFlagBtn, async () => {
+      const d = await pushToSheets({ action: "toggleFeatureFlag", flag, enabled: nextOn });
+      if (d && d.ok && d.featureFlags) {
+        featureFlags.insightsSyncEnabled = !!d.featureFlags.insightsSyncEnabled;
+        featureFlags.autoCommentsEnabled = !!d.featureFlags.autoCommentsEnabled;
+        render();
+        showToast(`${flag === "ENABLE_INSIGHTS_SYNC" ? "📊 Métricas Meta" : "💬 Auto-comentarios"}: ${nextOn ? "ON" : "OFF"}`, { type: "success" });
+      } else {
+        showToast("⚠️ " + ((d && d.error) || "No se pudo cambiar el interruptor"), { type: "error" });
+      }
+    });
+    return;
+  }
+
+  // Pulso: Sincronizar métricas Meta ahora
+  const syncInsBtn = e.target.closest("[data-action='sync-insights-now']");
+  if (syncInsBtn) {
+    if (!syncCfg.url) { showToast("Conecta Google Sheets primero", { type: "warn" }); return; }
+    await withLoading(syncInsBtn, async () => {
+      if (!featureFlags.insightsSyncEnabled) {
+        const onRes = await pushToSheets({ action: "toggleFeatureFlag", flag: "ENABLE_INSIGHTS_SYNC", enabled: true });
+        if (onRes && onRes.ok && onRes.featureFlags) {
+          featureFlags.insightsSyncEnabled = !!onRes.featureFlags.insightsSyncEnabled;
+        }
+      }
+      const d = await pushToSheets({ action: "syncInsights" });
+      if (d && d.ok && !d.skipped) {
+        await syncFromSheets(true);
+        showToast(`📊 Métricas actualizadas (${d.actualizadas || 0} publicaciones)`, { type: "success" });
+      } else if (d && d.skipped) {
+        showToast("💤 Activa primero 'Métricas Meta' en ON", { type: "warn" });
+      } else {
+        showToast("⚠️ " + ((d && d.error) || "Error sincronizando métricas Meta"), { type: "error" });
+      }
     });
     return;
   }
@@ -1746,13 +1856,16 @@ document.getElementById("feed").addEventListener("click", async (e) => {
         if (!groups.length) { showToast("Marca al menos 1 destino", { type: "warn" }); return; }
         const estado = sugInitialEstado[sid] || "BORRADOR";
         const storyCopyClean = String(sug.copy_story || buildAutoStoryCopy(sug.copy)).slice(0, 90);
+        const weeks = getFourWeeksMx();
+        const targetWeek = weeks[sugWeekIdx] || weeks[0];
+        const targetFecha = (targetWeek.dates && targetWeek.dates[sug.dia]) || sug.fecha;
 
         for (const grp of groups) {
           const isSt = grp.formato === "STORY";
           const copyForGrp = isSt ? storyCopyClean : sug.copy;
           const fotoForGrp = applyCloudinaryTransform(sug.foto, isSt ? "STORY" : "FEED");
           if (estado === "APROBADO") {
-            const v = await validateBeforeApprove({ copy: copyForGrp, copy_story: storyCopyClean, fecha: sug.fecha, hora: sug.hora, red: grp.red, formato: grp.formato, foto: fotoForGrp });
+            const v = await validateBeforeApprove({ copy: copyForGrp, copy_story: storyCopyClean, fecha: targetFecha, hora: sug.hora, red: grp.red, formato: grp.formato, foto: fotoForGrp });
             if (!v.ok) { showToast("⛔ " + v.error, { type: "error" }); return; }
           }
         }
@@ -1764,7 +1877,7 @@ document.getElementById("feed").addEventListener("click", async (e) => {
           const fotoForGrp = applyCloudinaryTransform(sug.foto, isSt ? "STORY" : "FEED");
           if (syncCfg.url) {
             const res = await pushToSheets({
-              action: "create", fecha: sug.fecha, hora: sug.hora,
+              action: "create", fecha: targetFecha, hora: sug.hora,
               red: grp.red, formato: grp.formato, estado, copy: copyForGrp, copy_story: storyCopyClean,
               foto: fotoForGrp, idea: sug.titulo, titulo: sug.titulo
             });
@@ -1774,14 +1887,14 @@ document.getElementById("feed").addEventListener("click", async (e) => {
               return;
             }
             createdPosts.push({
-              id: Number(res.id), fecha: sug.fecha, dia: sug.dia, hora: sug.hora,
+              id: Number(res.id), fecha: targetFecha, dia: sug.dia, hora: sug.hora,
               red: grp.red, formato: grp.formato, estado, copy: copyForGrp, copy_story: storyCopyClean,
               foto: fotoForGrp, nota_error: "", fecha_pub_real: "", version: 1, editado_por: syncCfg.editor
             });
           } else {
             const localId = posts.reduce((m, p) => Math.max(m, p.id), 0) + 1 + createdPosts.length;
             createdPosts.push({
-              id: localId, fecha: sug.fecha, dia: sug.dia, hora: sug.hora,
+              id: localId, fecha: targetFecha, dia: sug.dia, hora: sug.hora,
               red: grp.red, formato: grp.formato, estado, copy: copyForGrp, copy_story: storyCopyClean,
               foto: fotoForGrp, nota_error: "", fecha_pub_real: "", version: 1, editado_por: syncCfg.editor
             });
