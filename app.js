@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.8";
+const APP_VERSION = "v12.9";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -329,7 +329,9 @@ let seenVersions = loadJson(KEYS.seen, {});
 let gallery = INITIAL_GALLERY.slice();
 let metrics = [];
 let errorLogs = [];
-let featureFlags = { insightsSyncEnabled: false, autoCommentsEnabled: false };
+let featureFlags = { insightsSyncEnabled: false, autoCommentsEnabled: false, weatherDraftsEnabled: false, weeklyCoachEnabled: false };
+let aiLabText = "";
+let aiLabResult = "";
 
 let currentView = "CALENDAR";     // CALENDAR | SUGGESTIONS | PULSE
 let currentFilter = "PENDING";    // PENDING | APROBADO | PUBLICADO | ALL | ERRORS | NEW_OTHER
@@ -740,6 +742,8 @@ async function syncFromSheets(silent = false) {
     if (data.featureFlags && typeof data.featureFlags === "object") {
       featureFlags.insightsSyncEnabled = !!data.featureFlags.insightsSyncEnabled;
       featureFlags.autoCommentsEnabled = !!data.featureFlags.autoCommentsEnabled;
+      featureFlags.weatherDraftsEnabled = !!data.featureFlags.weatherDraftsEnabled;
+      featureFlags.weeklyCoachEnabled = !!data.featureFlags.weeklyCoachEnabled;
     }
 
     saveLocal();
@@ -1006,6 +1010,32 @@ function renderPulse() {
       </div>
     </div>
     <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
+      <h3 style="margin:0;font-size:var(--fs-md);">🧪 Laboratorio IA <span class="status-badge draft">LISTO · EN ESPERA</span></h3>
+      <p style="margin:0;font-size:var(--fs-xs);color:var(--muted);">Gemini solo trabaja cuando tú tocas un botón. Las 2 automáticas siguen apagadas hasta que las actives.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);padding:6px 10px;border-radius:10px;background:#15110e;border:1px solid var(--border);gap:8px;">
+        <span>🌧️ Borrador automático por clima (5 pm)</span>
+        <button type="button" class="quick-chip ${featureFlags.weatherDraftsEnabled ? "active" : ""}" data-toggle-flag="ENABLE_WEATHER_DRAFTS" style="height:32px;">${featureFlags.weatherDraftsEnabled ? "✅ ON" : "💤 OFF · Activar"}</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);padding:6px 10px;border-radius:10px;background:#15110e;border:1px solid var(--border);gap:8px;">
+        <span>🧠 Coach semanal (lunes 9 am)</span>
+        <button type="button" class="quick-chip ${featureFlags.weeklyCoachEnabled ? "active" : ""}" data-toggle-flag="ENABLE_WEEKLY_COACH" style="height:32px;">${featureFlags.weeklyCoachEnabled ? "✅ ON" : "💤 OFF · Activar"}</button>
+      </div>
+      <textarea id="aiLabInput" class="story-textarea" rows="4" maxlength="1500" placeholder="Pega aquí tu idea, el texto de un post, el mensaje de un cliente o una reseña…">${escapeHtml(aiLabText)}</textarea>
+      <div class="chip-row">
+        <button type="button" class="quick-chip" data-ai-tool="reelScript">🎬 Guion Reel</button>
+        <button type="button" class="quick-chip" data-ai-tool="groupVariants">🎭 3 versiones p/ grupos</button>
+        <button type="button" class="quick-chip" data-ai-tool="reviewHelper" data-ai-mode="ask">⭐ Pedir reseña</button>
+        <button type="button" class="quick-chip" data-ai-tool="reviewHelper" data-ai-mode="reply">💬 Responder reseña</button>
+        <button type="button" class="quick-chip" data-ai-tool="kitchenTicket">🧾 Comanda cocina</button>
+        <button type="button" class="quick-chip" data-ai-tool="storyPoll">🔥 Encuesta del día</button>
+        <button type="button" class="quick-chip" data-ai-tool="weatherPreview">🌧️ Probar clima</button>
+        <button type="button" class="quick-chip" data-ai-tool="coachPreview">🧠 Ver coach</button>
+      </div>
+      ${aiLabResult ? `<div id="aiLabOutput" style="padding:10px;border-radius:10px;background:#120f0d;border:1px solid var(--border);font-size:var(--fs-xs);white-space:pre-wrap;word-break:break-word;">${escapeHtml(aiLabResult)}</div>
+      <button class="btn" data-action="copy-ai-lab" type="button">${icon("copy")} Copiar resultado</button>` : ""}
+      <button class="btn" data-action="install-triggers" type="button" style="border-color:rgba(167,139,250,0.55);color:#ddd6fe;">⏱️ Instalar relojes nuevos (1 vez)</button>
+    </div>
+    <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
       <h3 style="margin:0;font-size:var(--fs-md);">⚡ Accesos rápidos y pruebas</h3>
       <button class="btn" data-action="sync-drive-now" type="button" style="border-color:rgba(34,197,94,0.6);color:#86efac;">☁️ Sincronizar Drive → Cloudinary ahora</button>
       <button class="btn" data-action="copy-approved-all" type="button">${icon("copy")} Copiar aprobadas (${approved})</button>
@@ -1230,6 +1260,7 @@ function renderFullCard(post) {
     <div style="padding:8px 12px;background:#161310;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
       <span style="font-size:var(--fs-xs);color:#93c5fd;font-weight:700;">${post.fecha_pub_real ? `✅ Publicado el ${escapeHtml(post.fecha_pub_real)}` : "🚀 Comparte en grupos locales:"}</span>
       <button class="btn" type="button" data-action="share-fb-groups" style="border-color:#1877f2;color:#93c5fd;">Compartir FB</button>
+      <button class="btn" type="button" data-action="groups-variants" style="border-color:rgba(167,139,250,0.55);color:#ddd6fe;">🎭 3 versiones</button>
     </div>` : "";
 
   const approveBtnText = isApproved
@@ -1278,6 +1309,21 @@ function renderFullCard(post) {
         <button class="btn" type="button" data-action="copy-one">${icon("copy")} Copiar</button>
       </div>
     </article>`;
+}
+
+// ===== LABORATORIO IA (solo bajo demanda; no publica nada) =====
+async function runAiLab(btn) {
+  const tool = btn.dataset.aiTool;
+  const mode = btn.dataset.aiMode || "";
+  const ta = document.getElementById("aiLabInput");
+  if (ta) aiLabText = ta.value;
+  await withLoading(btn, async () => {
+    const d = await pushToSheets({ action: "aiTool", tool, mode, input: aiLabText });
+    if (d && d.ok && d.texto) aiLabResult = String(d.texto);
+    else if (d && d.missingGeminiKey) aiLabResult = "⚠️ Falta GEMINI_API_KEY en Propiedades de script.";
+    else aiLabResult = "⚠️ " + ((d && (d.error || d.reason)) || "No se pudo completar la herramienta");
+    render();
+  });
 }
 
 // ===== VISTA SUGERENCIAS (BANCO PERPETUO: 2 POSTS + 2 HISTORIAS/DÍA MIÉ-DOM) =====
@@ -1729,15 +1775,27 @@ document.getElementById("feed").addEventListener("click", async (e) => {
   if (toggleFlagBtn) {
     if (!syncCfg.url) { showToast("Conecta Google Sheets primero", { type: "warn" }); return; }
     const flag = toggleFlagBtn.dataset.toggleFlag;
-    const currentOn = flag === "ENABLE_INSIGHTS_SYNC" ? !!featureFlags.insightsSyncEnabled : !!featureFlags.autoCommentsEnabled;
+    const flagMeta = {
+      ENABLE_INSIGHTS_SYNC: { key: "insightsSyncEnabled", label: "📊 Métricas Meta" },
+      ENABLE_AUTO_COMMENTS: { key: "autoCommentsEnabled", label: "💬 Auto-comentarios" },
+      ENABLE_WEATHER_DRAFTS: { key: "weatherDraftsEnabled", label: "🌧️ Borrador por clima" },
+      ENABLE_WEEKLY_COACH: { key: "weeklyCoachEnabled", label: "🧠 Coach semanal" }
+    }[flag] || { key: "", label: flag };
+    const currentOn = !!featureFlags[flagMeta.key];
     const nextOn = !currentOn;
+    if (nextOn && (flag === "ENABLE_WEATHER_DRAFTS" || flag === "ENABLE_WEEKLY_COACH") &&
+        !confirm(`¿Activar "${flagMeta.label}"? Empezará a funcionar solo a partir de hoy.`)) {
+      return;
+    }
     await withLoading(toggleFlagBtn, async () => {
       const d = await pushToSheets({ action: "toggleFeatureFlag", flag, enabled: nextOn });
       if (d && d.ok && d.featureFlags) {
         featureFlags.insightsSyncEnabled = !!d.featureFlags.insightsSyncEnabled;
         featureFlags.autoCommentsEnabled = !!d.featureFlags.autoCommentsEnabled;
+        featureFlags.weatherDraftsEnabled = !!d.featureFlags.weatherDraftsEnabled;
+        featureFlags.weeklyCoachEnabled = !!d.featureFlags.weeklyCoachEnabled;
         render();
-        showToast(`${flag === "ENABLE_INSIGHTS_SYNC" ? "📊 Métricas Meta" : "💬 Auto-comentarios"}: ${nextOn ? "ON" : "OFF"}`, { type: "success" });
+        showToast(`${flagMeta.label}: ${nextOn ? "ON" : "OFF"}`, { type: "success" });
       } else {
         showToast("⚠️ " + ((d && d.error) || "No se pudo cambiar el interruptor"), { type: "error" });
       }
@@ -1765,6 +1823,30 @@ document.getElementById("feed").addEventListener("click", async (e) => {
       } else {
         showToast("⚠️ " + ((d && d.error) || "Error sincronizando métricas Meta"), { type: "error" });
       }
+    });
+    return;
+  }
+
+  // Laboratorio IA: herramientas bajo demanda
+  const aiToolBtn = e.target.closest("[data-ai-tool]");
+  if (aiToolBtn) {
+    if (!syncCfg.url) { showToast("Conecta Google Sheets primero", { type: "warn" }); return; }
+    await runAiLab(aiToolBtn);
+    return;
+  }
+  const copyAiBtn = e.target.closest("[data-action='copy-ai-lab']");
+  if (copyAiBtn) {
+    try { await navigator.clipboard.writeText(aiLabResult); showToast("📋 Resultado copiado", { type: "success" }); }
+    catch { showToast("No se pudo copiar", { type: "error" }); }
+    return;
+  }
+  const installTrigBtn = e.target.closest("[data-action='install-triggers']");
+  if (installTrigBtn) {
+    if (!syncCfg.url) { showToast("Conecta Google Sheets primero", { type: "warn" }); return; }
+    await withLoading(installTrigBtn, async () => {
+      const d = await pushToSheets({ action: "installTrigger" });
+      showToast(d && d.ok ? "⏱️ Relojes instalados (6 activadores, sin duplicados)" : ("⚠️ " + ((d && d.error) || "No se pudieron instalar los relojes")),
+        { type: d && d.ok ? "success" : "error", duration: 6000 });
     });
     return;
   }
@@ -2036,6 +2118,18 @@ document.getElementById("feed").addEventListener("click", async (e) => {
     a.download = `laparrilla_story_${post.id}.jpg`;
     a.click();
     showToast("📥 Copy_Story copiado y foto 9:16 lista", { type: "success" });
+    return;
+  }
+
+  if (action === "groups-variants") {
+    if (!syncCfg.url) { showToast("Conecta Google Sheets primero", { type: "warn" }); return; }
+    aiLabText = String(post.copy || "");
+    aiLabResult = "";
+    currentView = "PULSE";
+    render();
+    window.scrollTo({ top: 0 });
+    const labBtn = document.querySelector('[data-ai-tool="groupVariants"]');
+    if (labBtn) await runAiLab(labBtn);
     return;
   }
 
@@ -2843,6 +2937,8 @@ async function runHealthCheck() {
     if (hc && hc.ok && Number(hc.bridgeVersion) >= 4) {
       featureFlags.insightsSyncEnabled = !!hc.insightsSyncEnabled;
       featureFlags.autoCommentsEnabled = !!hc.autoCommentsEnabled;
+      featureFlags.weatherDraftsEnabled = !!hc.weatherDraftsEnabled;
+      featureFlags.weeklyCoachEnabled = !!hc.weeklyCoachEnabled;
       serverHtml = row(
         "✅",
         `Servidor Google conectado (v${hc.bridgeVersion})`,
@@ -2939,6 +3035,10 @@ document.getElementById("conflictForceLocalBtn").addEventListener("click", () =>
 document.getElementById("closeFullscreenBtn").addEventListener("click", () => document.getElementById("fullscreenModal").classList.remove("open"));
 document.getElementById("fullscreenModal").addEventListener("click", (e) => {
   if (e.target.id === "fullscreenModal") document.getElementById("fullscreenModal").classList.remove("open");
+});
+
+document.addEventListener("input", (e) => {
+  if (e.target && e.target.id === "aiLabInput") aiLabText = e.target.value;
 });
 
 // Auto-sync al volver a la app (máx 1 vez cada 60 s)
