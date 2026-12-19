@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.10";
+const APP_VERSION = "v12.11";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -1042,6 +1042,7 @@ function renderPulse() {
       <button class="btn" data-action="test-meta" type="button" style="border-color:var(--accent);color:#fdba74;">${icon("cloud")} Probar conexión Meta FB/IG</button>
       <a class="btn btn-wa" href="${escapeHtml(waTestUrl)}" target="_blank" rel="noopener">💬 Probar enlace WhatsApp</a>
       <a class="btn" href="https://www.facebook.com/La-Parrilla-106299351752487" target="_blank" rel="noopener" style="border-color:#1877f2;color:#93c5fd;">🚀 Abrir Página FB (grupos)</a>
+      <button class="btn" data-action="open-settings-ntfy" type="button" style="border-color:rgba(249,115,22,0.55);color:#fdba74;">⚙️ Configurar Canal ntfy / Conexión</button>
       <button class="btn" data-action="test-ntfy" type="button" style="border-color:#22c55e;color:#86efac;">🔔 Probar notificación ntfy (con foto)</button>
       <button class="btn" data-action="test-telegram" type="button" style="border-color:#38bdf8;color:#7dd3fc;">📲 Probar alertas (Telegram / Correo)</button>
     </div>
@@ -1917,6 +1918,11 @@ document.getElementById("feed").addEventListener("click", async (e) => {
       if (d.ok) showToast(`✅ Meta OK: ${d.pagina?.name || "FB"} · @${d.instagram?.username || "IG"}`, { type: "success" });
       else showToast("⚠️ " + ((d.errores && d.errores[0]) || d.error || "Revisa credenciales Meta"), { type: "error" });
     });
+    return;
+  }
+  const openSettingsNtfyBtn = e.target.closest("[data-action='open-settings-ntfy']");
+  if (openSettingsNtfyBtn) {
+    openSyncModal(true);
     return;
   }
   const testNtfyBtn = e.target.closest("[data-action='test-ntfy']");
@@ -2872,14 +2878,22 @@ document.getElementById("camUploadInput").addEventListener("change", async (e) =
 });
 
 // ===== CONEXIÓN, DIAGNÓSTICO (v10), CONFLICTO Y FULLSCREEN =====
-document.getElementById("syncPill").addEventListener("click", () => {
+function openSyncModal(focusNtfy = false) {
   document.getElementById("gasEditorSelect").value = syncCfg.editor || "Ale";
   document.getElementById("gasUrlInput").value = syncCfg.url || "";
   document.getElementById("gasPinInput").value = syncCfg.pin || "";
   document.getElementById("cldPresetInput").value = syncCfg.preset || "";
   document.getElementById("ntfyTopicInput").value = syncCfg.ntfy || "";
   document.getElementById("syncModal").classList.add("open");
-});
+  if (focusNtfy) {
+    setTimeout(() => {
+      const inp = document.getElementById("ntfyTopicInput");
+      if (inp) { inp.focus(); inp.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    }, 150);
+  }
+}
+document.getElementById("syncPill").addEventListener("click", () => openSyncModal(false));
+document.getElementById("openSettingsBtn").addEventListener("click", () => openSyncModal(false));
 document.getElementById("closeSyncBtn").addEventListener("click", () => document.getElementById("syncModal").classList.remove("open"));
 document.getElementById("saveSyncBtn").addEventListener("click", async (e) => {
   await withLoading(e.currentTarget, async () => {

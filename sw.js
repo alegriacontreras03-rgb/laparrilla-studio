@@ -1,5 +1,5 @@
-const SHELL_CACHE = "lp-studio-shell-v12.10";
-const IMG_CACHE = "lp-studio-img-v12.10";
+const SHELL_CACHE = "lp-studio-shell-v12.11";
+const IMG_CACHE = "lp-studio-img-v12.11";
 const SHELL_FILES = ["./", "./index.html", "./app.js", "./manifest.json"];
 
 self.addEventListener("install", (e) => {

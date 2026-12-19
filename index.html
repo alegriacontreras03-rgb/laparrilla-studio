@@ -1281,7 +1281,10 @@
           <p>📍 Ixtlahuacán del Río, Jalisco</p>
         </div>
       </div>
-      <button class="sync-pill" id="syncPill" type="button">⚙️ Conectar</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button class="sync-pill" id="syncPill" type="button">⚙️ Conectar</button>
+        <button id="openSettingsBtn" type="button" title="Conexión, Canal ntfy y Diagnóstico" aria-label="Abrir Conexión y Ajustes" style="width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">⚙️</button>
+      </div>
     </div>
 
     <div class="view-tabs" role="tablist">
@@ -1572,7 +1575,7 @@
           <span class="label-xs">Canal ntfy (notificaciones push Android a las 5 pm)</span>
           <input type="text" id="ntfyTopicInput" placeholder="ej. laparrilla-ale-8492" />
         </div>
-        <button class="btn" id="openHealthFromSyncBtn" type="button" style="border-color:rgba(249,115,22,0.5);color:#fdba74;">🩺 Diagnóstico del sistema (v12.10)</button>
+        <button class="btn" id="openHealthFromSyncBtn" type="button" style="border-color:rgba(249,115,22,0.5);color:#fdba74;">🩺 Diagnóstico del sistema (v12.11)</button>
       </div>
       <div class="modal-footer">
         <button class="btn btn-decline" id="disconnectSyncBtn" type="button" style="flex:0 0 auto;">Desconectar</button>
@@ -1581,12 +1584,12 @@
     </div>
   </div>
 
-  <!-- Modal: 🩺 Diagnóstico del Sistema (v12.10) -->
+  <!-- Modal: 🩺 Diagnóstico del Sistema (v12.11) -->
   <div class="modal-backdrop" id="healthModal">
     <div class="modal-sheet">
       <div class="modal-drag"></div>
       <div class="modal-head">
-        <h2>🩺 Diagnóstico (v12.10)</h2>
+        <h2>🩺 Diagnóstico (v12.11)</h2>
         <button class="btn" id="closeHealthBtn" type="button">✖</button>
       </div>
       <div class="modal-body">
