@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.11";
+const APP_VERSION = "v12.12";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -2884,6 +2884,7 @@ function openSyncModal(focusNtfy = false) {
   document.getElementById("gasPinInput").value = syncCfg.pin || "";
   document.getElementById("cldPresetInput").value = syncCfg.preset || "";
   document.getElementById("ntfyTopicInput").value = syncCfg.ntfy || "";
+  document.getElementById("ntfyTokenInput").value = "";
   document.getElementById("syncModal").classList.add("open");
   if (focusNtfy) {
     setTimeout(() => {
@@ -2902,13 +2903,14 @@ document.getElementById("saveSyncBtn").addEventListener("click", async (e) => {
     syncCfg.pin = document.getElementById("gasPinInput").value.trim();
     syncCfg.preset = document.getElementById("cldPresetInput").value.trim();
     syncCfg.ntfy = document.getElementById("ntfyTopicInput").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+    const ntfyTokenVal = document.getElementById("ntfyTokenInput").value.trim();
     if (syncCfg.url && !sessionSynced) posts = [];
     saveLocal();
     document.getElementById("syncModal").classList.remove("open");
     render();
     if (syncCfg.url) {
       if (syncCfg.preset) await pushToSheets({ action: "saveCloudinaryPreset", preset: syncCfg.preset });
-      if (syncCfg.ntfy) await pushToSheets({ action: "saveNtfyTopic", topic: syncCfg.ntfy });
+      if (syncCfg.ntfy || ntfyTokenVal) await pushToSheets({ action: "saveNtfyTopic", topic: syncCfg.ntfy, ntfyToken: ntfyTokenVal });
       await syncFromSheets(false);
     }
   });

@@ -1575,7 +1575,11 @@
           <span class="label-xs">Canal ntfy (notificaciones push Android a las 5 pm)</span>
           <input type="text" id="ntfyTopicInput" placeholder="ej. laparrilla-ale-8492" />
         </div>
-        <button class="btn" id="openHealthFromSyncBtn" type="button" style="border-color:rgba(249,115,22,0.5);color:#fdba74;">🩺 Diagnóstico del sistema (v12.11)</button>
+        <div>
+          <span class="label-xs">Token ntfy.sh (cuenta gratis, evita límite 429)</span>
+          <input type="password" id="ntfyTokenInput" placeholder="tk_..." value="" />
+        </div>
+        <button class="btn" id="openHealthFromSyncBtn" type="button" style="border-color:rgba(249,115,22,0.5);color:#fdba74;">🩺 Diagnóstico del sistema (v12.12)</button>
       </div>
       <div class="modal-footer">
         <button class="btn btn-decline" id="disconnectSyncBtn" type="button" style="flex:0 0 auto;">Desconectar</button>
@@ -1584,12 +1588,12 @@
     </div>
   </div>
 
-  <!-- Modal: 🩺 Diagnóstico del Sistema (v12.11) -->
+  <!-- Modal: 🩺 Diagnóstico del Sistema (v12.12) -->
   <div class="modal-backdrop" id="healthModal">
     <div class="modal-sheet">
       <div class="modal-drag"></div>
       <div class="modal-head">
-        <h2>🩺 Diagnóstico (v12.11)</h2>
+        <h2>🩺 Diagnóstico (v12.12)</h2>
         <button class="btn" id="closeHealthBtn" type="button">✖</button>
       </div>
       <div class="modal-body">
