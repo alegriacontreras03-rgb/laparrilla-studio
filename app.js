@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.13";
+const APP_VERSION = "v12.14";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -2913,13 +2913,21 @@ document.getElementById("saveSyncBtn").addEventListener("click", async (e) => {
     if (syncCfg.url) {
       if (syncCfg.preset) await pushToSheets({ action: "saveCloudinaryPreset", preset: syncCfg.preset });
       if (syncCfg.ntfy || ntfyTokenVal) await pushToSheets({ action: "saveNtfyTopic", topic: syncCfg.ntfy, ntfyToken: ntfyTokenVal });
+      let tgToast = null;
       if (tgTokenVal) {
         const tgR = await pushToSheets({ action: "saveTelegramToken", botToken: tgTokenVal });
         if (tgR && tgR.ok) {
-          showToast(tgR.chatCount > 0 ? `📲 Telegram conectado (${tgR.chatCount} chat/s)` : "📲 Token guardado · Abre @laparrilla_ixtla_bot y dale Iniciar", { type: tgR.chatCount > 0 ? "success" : "warn", duration: 6000 });
+          tgToast = {
+            msg: tgR.chatCount > 0 ? `📲 Telegram conectado (${tgR.chatCount} chat/s)` : "📲 Token guardado · Abre @laparrilla_ixtla_bot y dale Iniciar",
+            type: tgR.chatCount > 0 ? "success" : "warn"
+          };
+        } else {
+          tgToast = { msg: "⚠️ Error guardando Token Telegram: " + ((tgR && tgR.error) || "red"), type: "error" };
         }
       }
-      await syncFromSheets(false);
+      await syncFromSheets(true);
+      if (tgToast) showToast(tgToast.msg, { type: tgToast.type, duration: 6000 });
+      else showToast("☁️ Sincronizado con Google Sheets", { type: "success" });
     }
   });
 });
