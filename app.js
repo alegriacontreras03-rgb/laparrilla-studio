@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.12";
+const APP_VERSION = "v12.13";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -1044,7 +1044,7 @@ function renderPulse() {
       <a class="btn" href="https://www.facebook.com/La-Parrilla-106299351752487" target="_blank" rel="noopener" style="border-color:#1877f2;color:#93c5fd;">🚀 Abrir Página FB (grupos)</a>
       <button class="btn" data-action="open-settings-ntfy" type="button" style="border-color:rgba(249,115,22,0.55);color:#fdba74;">⚙️ Configurar Canal ntfy / Conexión</button>
       <button class="btn" data-action="test-ntfy" type="button" style="border-color:#22c55e;color:#86efac;">🔔 Probar notificación ntfy (con foto)</button>
-      <button class="btn" data-action="test-telegram" type="button" style="border-color:#38bdf8;color:#7dd3fc;">📲 Probar alertas (Telegram / Correo)</button>
+      <button class="btn" data-action="test-telegram" type="button" style="border-color:#38bdf8;color:#7dd3fc;">📲 Probar Telegram (foto + botón)</button>
     </div>
     <div class="card" style="padding:14px;">
       <h3 style="margin:0 0 8px;font-size:var(--fs-md);">🚨 Registro de errores (Log_Errores)</h3>
@@ -2885,6 +2885,7 @@ function openSyncModal(focusNtfy = false) {
   document.getElementById("cldPresetInput").value = syncCfg.preset || "";
   document.getElementById("ntfyTopicInput").value = syncCfg.ntfy || "";
   document.getElementById("ntfyTokenInput").value = "";
+  document.getElementById("tgTokenInput").value = "";
   document.getElementById("syncModal").classList.add("open");
   if (focusNtfy) {
     setTimeout(() => {
@@ -2904,6 +2905,7 @@ document.getElementById("saveSyncBtn").addEventListener("click", async (e) => {
     syncCfg.preset = document.getElementById("cldPresetInput").value.trim();
     syncCfg.ntfy = document.getElementById("ntfyTopicInput").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
     const ntfyTokenVal = document.getElementById("ntfyTokenInput").value.trim();
+    const tgTokenVal = document.getElementById("tgTokenInput").value.trim();
     if (syncCfg.url && !sessionSynced) posts = [];
     saveLocal();
     document.getElementById("syncModal").classList.remove("open");
@@ -2911,6 +2913,12 @@ document.getElementById("saveSyncBtn").addEventListener("click", async (e) => {
     if (syncCfg.url) {
       if (syncCfg.preset) await pushToSheets({ action: "saveCloudinaryPreset", preset: syncCfg.preset });
       if (syncCfg.ntfy || ntfyTokenVal) await pushToSheets({ action: "saveNtfyTopic", topic: syncCfg.ntfy, ntfyToken: ntfyTokenVal });
+      if (tgTokenVal) {
+        const tgR = await pushToSheets({ action: "saveTelegramToken", botToken: tgTokenVal });
+        if (tgR && tgR.ok) {
+          showToast(tgR.chatCount > 0 ? `📲 Telegram conectado (${tgR.chatCount} chat/s)` : "📲 Token guardado · Abre @laparrilla_ixtla_bot y dale Iniciar", { type: tgR.chatCount > 0 ? "success" : "warn", duration: 6000 });
+        }
+      }
       await syncFromSheets(false);
     }
   });

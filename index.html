@@ -1572,14 +1572,18 @@
           <input type="text" id="cldPresetInput" placeholder="ej. laparrilla_unsigned" />
         </div>
         <div>
-          <span class="label-xs">Canal ntfy (notificaciones push Android a las 5 pm)</span>
+          <span class="label-xs">Token Bot Telegram (@laparrilla_ixtla_bot)</span>
+          <input type="password" id="tgTokenInput" placeholder="Pega aquí el Token de BotFather" value="" />
+        </div>
+        <div>
+          <span class="label-xs">Canal ntfy (opcional)</span>
           <input type="text" id="ntfyTopicInput" placeholder="ej. laparrilla-ale-8492" />
         </div>
         <div>
-          <span class="label-xs">Token ntfy.sh (cuenta gratis, evita límite 429)</span>
+          <span class="label-xs">Token ntfy.sh (opcional)</span>
           <input type="password" id="ntfyTokenInput" placeholder="tk_..." value="" />
         </div>
-        <button class="btn" id="openHealthFromSyncBtn" type="button" style="border-color:rgba(249,115,22,0.5);color:#fdba74;">🩺 Diagnóstico del sistema (v12.12)</button>
+        <button class="btn" id="openHealthFromSyncBtn" type="button" style="border-color:rgba(249,115,22,0.5);color:#fdba74;">🩺 Diagnóstico del sistema (v12.13)</button>
       </div>
       <div class="modal-footer">
         <button class="btn btn-decline" id="disconnectSyncBtn" type="button" style="flex:0 0 auto;">Desconectar</button>
@@ -1588,12 +1592,12 @@
     </div>
   </div>
 
-  <!-- Modal: 🩺 Diagnóstico del Sistema (v12.12) -->
+  <!-- Modal: 🩺 Diagnóstico del Sistema (v12.13) -->
   <div class="modal-backdrop" id="healthModal">
     <div class="modal-sheet">
       <div class="modal-drag"></div>
       <div class="modal-head">
-        <h2>🩺 Diagnóstico (v12.12)</h2>
+        <h2>🩺 Diagnóstico (v12.13)</h2>
         <button class="btn" id="closeHealthBtn" type="button">✖</button>
       </div>
       <div class="modal-body">
