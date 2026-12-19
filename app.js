@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION = "v12.9";
+const APP_VERSION = "v12.10";
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/sgn99usk/";
 const FALLBACK_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/v1795549736/r2hnfddyonxj127l8uop.jpg";
 const AVATAR_LOGO_URL = "https://res.cloudinary.com/sgn99usk/image/upload/w_96,h_96,c_fill,r_max,f_auto,q_auto/v1795549736/r2hnfddyonxj127l8uop.jpg";
@@ -1042,6 +1042,7 @@ function renderPulse() {
       <button class="btn" data-action="test-meta" type="button" style="border-color:var(--accent);color:#fdba74;">${icon("cloud")} Probar conexión Meta FB/IG</button>
       <a class="btn btn-wa" href="${escapeHtml(waTestUrl)}" target="_blank" rel="noopener">💬 Probar enlace WhatsApp</a>
       <a class="btn" href="https://www.facebook.com/La-Parrilla-106299351752487" target="_blank" rel="noopener" style="border-color:#1877f2;color:#93c5fd;">🚀 Abrir Página FB (grupos)</a>
+      <button class="btn" data-action="test-ntfy" type="button" style="border-color:#22c55e;color:#86efac;">🔔 Probar notificación ntfy (con foto)</button>
       <button class="btn" data-action="test-telegram" type="button" style="border-color:#38bdf8;color:#7dd3fc;">📲 Probar alertas (Telegram / Correo)</button>
     </div>
     <div class="card" style="padding:14px;">
@@ -1915,6 +1916,16 @@ document.getElementById("feed").addEventListener("click", async (e) => {
       const d = await pushToSheets({ action: "testMeta" });
       if (d.ok) showToast(`✅ Meta OK: ${d.pagina?.name || "FB"} · @${d.instagram?.username || "IG"}`, { type: "success" });
       else showToast("⚠️ " + ((d.errores && d.errores[0]) || d.error || "Revisa credenciales Meta"), { type: "error" });
+    });
+    return;
+  }
+  const testNtfyBtn = e.target.closest("[data-action='test-ntfy']");
+  if (testNtfyBtn) {
+    if (!syncCfg.url) { showToast("Conecta Google Sheets primero", { type: "warn" }); return; }
+    await withLoading(testNtfyBtn, async () => {
+      const d = await pushToSheets({ action: "testNtfy" });
+      showToast(d && d.ok ? `🔔 Notificación ntfy enviada al canal "${d.topic}"` : ("⚠️ " + ((d && d.error) || "Configura primero tu Canal ntfy en ⚙️")),
+        { type: d && d.ok ? "success" : "warn", duration: 6000 });
     });
     return;
   }
@@ -2866,6 +2877,7 @@ document.getElementById("syncPill").addEventListener("click", () => {
   document.getElementById("gasUrlInput").value = syncCfg.url || "";
   document.getElementById("gasPinInput").value = syncCfg.pin || "";
   document.getElementById("cldPresetInput").value = syncCfg.preset || "";
+  document.getElementById("ntfyTopicInput").value = syncCfg.ntfy || "";
   document.getElementById("syncModal").classList.add("open");
 });
 document.getElementById("closeSyncBtn").addEventListener("click", () => document.getElementById("syncModal").classList.remove("open"));
@@ -2875,12 +2887,14 @@ document.getElementById("saveSyncBtn").addEventListener("click", async (e) => {
     syncCfg.url = document.getElementById("gasUrlInput").value.trim();
     syncCfg.pin = document.getElementById("gasPinInput").value.trim();
     syncCfg.preset = document.getElementById("cldPresetInput").value.trim();
+    syncCfg.ntfy = document.getElementById("ntfyTopicInput").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
     if (syncCfg.url && !sessionSynced) posts = [];
     saveLocal();
     document.getElementById("syncModal").classList.remove("open");
     render();
     if (syncCfg.url) {
       if (syncCfg.preset) await pushToSheets({ action: "saveCloudinaryPreset", preset: syncCfg.preset });
+      if (syncCfg.ntfy) await pushToSheets({ action: "saveNtfyTopic", topic: syncCfg.ntfy });
       await syncFromSheets(false);
     }
   });
@@ -2944,11 +2958,11 @@ async function runHealthCheck() {
         `Servidor Google conectado (v${hc.bridgeVersion})`,
         `PIN POST-only ${hc.pinPostOnly ? "✅" : "⚠️"} · Meta FB/IG ${hc.metaConfigured ? "✅" : "⚠️"} · Drive→Cloudinary ${hc.driveSyncConfigured ? "✅" : "⚠️ falta preset"} · IA ${hc.geminiConfigured ? "✅" : "opcional"}`
       );
-      const alertIcon = (hc.telegramConfigured || hc.emailAlertsEnabled) ? "✅" : "⚠️";
+      const alertIcon = (hc.ntfyConfigured || hc.telegramConfigured || hc.emailAlertsEnabled) ? "✅" : "⚠️";
       alertsHtml = row(
         alertIcon,
-        `Alertas automáticas: ${hc.alertsMode || (hc.telegramConfigured ? "Telegram" : "Correo automático")}`,
-        `Telegram: ${hc.telegramConfigured ? "✅ activo" : "opcional"} · Correo respaldo: ${hc.emailAlertsEnabled ? "✅ activo" : "pendiente"} · Archivado 45d listo`
+        `Alertas automáticas: ${hc.alertsMode || "Correo automático"}`,
+        `Push ntfy: ${hc.ntfyConfigured ? "✅ activo" : "opcional"} · Telegram: ${hc.telegramConfigured ? "✅ activo" : "opcional"} · Correo: ${hc.emailAlertsEnabled ? "✅ activo" : "pendiente"}`
       );
       flagsHtml = row(
         (hc.insightsSyncEnabled || hc.autoCommentsEnabled) ? "🌱" : "💤",
